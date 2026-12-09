@@ -18,7 +18,7 @@ SCRIPT_DIR = os.path.dirname(os.path.realpath(__file__))
 int_columns = ['0', 'CHR', 'POS']
 
 float_columns = [
-    'P', 'SE', 'ORL95', 'ORU95', 'N', 'CaseN', 'ControlN',
+    'P', 'SE', 'ORL95', 'ORU95', 'N', 'Neff', 'CaseN', 'ControlN',
     'INFO', 'B', 'Z', 'EAF', 'CaseEAF', 'ControlEAF', 'EAF_1KG'
 ]
 
