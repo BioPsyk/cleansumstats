@@ -107,6 +107,79 @@ EOF
 _run_script
 
 #---------------------------------------------------------------------------------
-# Next case
+# Case 2: an original Neff column is kept, and the case/control derivation
+# is not written beside it.
+
+_setup "original Neff is kept"
+
+cat <<EOF > ./sfile.tsv
+0	CaseN	ControlN	Neff
+1	100	300	200
+EOF
+
+cat <<EOF > ./inferred.tsv
+0	Neff_from_Nca_Nco
+1	150
+EOF
+
+cat <<EOF > ./expected-result1.tsv
+0	Neff	CaseN	ControlN
+1	200	100	300
+EOF
+
+cat <<EOF > ./expected-source
+Neff	original
+CaseN	original
+ControlN	original
+EOF
+
+"${test_script}.sh" ./sfile.tsv ./inferred.tsv ./observed-source \
+  "logistic" \
+  > ./observed-result1.tsv
+
+_check_results ./observed-result1.tsv ./expected-result1.tsv
+_check_results ./observed-source ./expected-source
+
+echo "- [OK] ${curr_case}"
+
+cd "${initial_dir}"
+
+#---------------------------------------------------------------------------------
+# Case 3: logistic case and control counts still become Neff when no
+# original effective-N column is present.
+
+_setup "derived Neff when col_Neff is absent"
+
+cat <<EOF > ./sfile.tsv
+0	CaseN	ControlN
+1	100	300
+EOF
+
+cat <<EOF > ./inferred.tsv
+0	Neff_from_Nca_Nco
+1	150
+EOF
+
+cat <<EOF > ./expected-result1.tsv
+0	Neff	CaseN	ControlN
+1	150	100	300
+EOF
+
+cat <<EOF > ./expected-source
+Neff	Neff_from_Nca_Nco
+CaseN	original
+ControlN	original
+EOF
+
+"${test_script}.sh" ./sfile.tsv ./inferred.tsv ./observed-source \
+  "logistic" \
+  > ./observed-result1.tsv
+
+_check_results ./observed-result1.tsv ./expected-result1.tsv
+_check_results ./observed-source ./expected-source
+
+echo "- [OK] ${curr_case}"
+
+cd "${initial_dir}"
 
 

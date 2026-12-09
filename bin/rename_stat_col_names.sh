@@ -21,6 +21,10 @@ CaseEAF=${17}
 CaseOAF=${18}
 ControlEAF=${19}
 ControlOAF=${20}
+Neff=${21:-missing}
+if [ -z "${Neff}" ]; then
+  Neff="missing"
+fi
 
 #recode as true or false
 function recode_to_tf(){
@@ -51,6 +55,7 @@ tfCaseEAF="$(recode_to_tf $CaseEAF)"
 tfCaseOAF="$(recode_to_tf $CaseOAF)"
 tfControlEAF="$(recode_to_tf $ControlEAF)"
 tfControlOAF="$(recode_to_tf $ControlOAF)"
+tfNeff="$(recode_to_tf $Neff)"
 
 #Special treatment to EAF as it has been forced to be EAF already
 if [ "$tfEAF" == true ] || [ "$tfOAF" == true ]; then
@@ -112,6 +117,10 @@ function which_to_select(){
   if [ ${tfN} == "true" ]; then
     echo -e "${N}"
     echo "N" 1>&2
+  fi
+  if [ ${tfNeff} == "true" ]; then
+    echo -e "${Neff}"
+    echo "Neff" 1>&2
   fi
   if [ ${tfCaseN} == "true" ]; then
     echo -e "${CaseN}"

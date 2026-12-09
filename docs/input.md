@@ -34,6 +34,7 @@ The absolute minimum requirements are:
   - "col_ORL95"
   - "col_ORU95"
   - "col_N"
+  - "col_Neff"
   - "col_CaseN"
   - "col_ControlN"
   - "col_EAF"

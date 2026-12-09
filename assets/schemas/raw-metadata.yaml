@@ -655,6 +655,23 @@ properties:
     title: "Per SNP total sample size"
     description: |
       Column for the per variant number of individuals. Sometimes referred to as number non-missing.
+
+      This is the total sample size, not the effective sample size. A per-variant
+      effective sample size belongs in col_Neff.
+    type: "string"
+
+  col_Neff:
+    title: "Per SNP effective sample size"
+    description: |
+      Column for the per-variant effective sample size.
+
+      Use this for a METAL weight or another column that is effective N,
+      not the total number of individuals. It is copied through as Neff and
+      is not sign-flipped when the effect allele is aligned.
+
+      When this column is present it is kept as given. The case/control
+      derivation 4·CaseN·ControlN/(CaseN+ControlN) is used only when col_Neff
+      is absent.
     type: "string"
 
   col_CaseN:
@@ -810,6 +827,8 @@ allOf:
       - "col_ORU95"
     - required:
       - "col_N"
+    - required:
+      - "col_Neff"
     - required:
       - "col_CaseN"
     - required:

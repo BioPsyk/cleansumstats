@@ -14,6 +14,7 @@ OR="OR"
 ORL95="ORL95"
 ORU95="ORU95"
 N="N"
+Neff="Neff"
 CaseN="CaseN"
 ControlN="ControlN"
 EAF="EAF"
@@ -56,6 +57,7 @@ tfOR="$(recode_to_tf $OR)"
 tfORL95="$(recode_to_tf $ORL95)"
 tfORU95="$(recode_to_tf $ORU95)"
 tfN="$(recode_to_tf $N)"
+tfNeff="$(recode_to_tf $Neff)"
 tfCaseN="$(recode_to_tf $CaseN)"
 tfControlN="$(recode_to_tf $ControlN)"
 tfEAF="$(recode_to_tf $EAF)"
@@ -290,7 +292,7 @@ function which_to_select(){
         :
       fi
     elif [ "${STATM}" == "logistic" ]; then
-      if specfunx_exists "Neff_from_Nca_Nco" ${inferred}; then
+      if [ ${tfNeff} == "false" ] && specfunx_exists "Neff_from_Nca_Nco" ${inferred}; then
         echo "Neff_from_Nca_Nco"
         echo -e "Neff\tNeff_from_Nca_Nco" >> ${selected_source}
         echo "Neff" 1>&2
@@ -298,6 +300,11 @@ function which_to_select(){
         :
       fi
     fi
+  fi
+  if [ ${tfNeff} == "true" ]; then
+    echo -e "${Neff}"
+    echo "Neff" 1>&2
+    echo -e "Neff\toriginal" >> ${selected_source}
   fi
   if [ ${tfCaseN} == "true" ]; then
     echo -e "${CaseN}"

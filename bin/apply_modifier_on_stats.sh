@@ -67,6 +67,10 @@ function which_to_keep(){
       echo "N"
       echo "N" 1>&2
     fi
+    if stat_exists "Neff" ${STAT}; then
+      echo "Neff"
+      echo "Neff" 1>&2
+    fi
     if stat_exists "CaseN" ${STAT}; then
       echo "CaseN"
       echo "CaseN" 1>&2
