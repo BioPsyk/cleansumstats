@@ -140,6 +140,9 @@ process rename_stat_col_names {
     col_ORL95="${metadata.col_ORL95 ?: "missing"}"
     col_ORU95="${metadata.col_ORU95 ?: "missing"}"
     col_N="${metadata.col_N ?: "missing"}"
+    // col_Neff is on Metadata only after the container image is rebuilt
+    // from docker/lib/Metadata.groovy. Older images keep the argument missing.
+    col_Neff="${metadata.hasProperty('col_Neff') ? (metadata.col_Neff ?: "missing") : "missing"}"
     col_CaseN="${metadata.col_CaseN ?: "missing"}"
     col_ControlN="${metadata.col_ControlN ?: "missing"}"
     col_EAF="${metadata.col_EAF ?: "missing"}"
@@ -171,7 +174,8 @@ process rename_stat_col_names {
       "${col_CaseEAF}" \
       "${col_CaseOAF}" \
       "${col_ControlEAF}" \
-      "${col_ControlOAF}"
+      "${col_ControlOAF}" \
+      "${col_Neff}"
 
     #process before and after stats
     rowsBefore="\$(wc -l ${stats} | awk '{print \$1}')"

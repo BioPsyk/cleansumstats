@@ -82,3 +82,47 @@ EOF
 
 _run_script
 
+#---------------------------------------------------------------------------------
+# Case 2
+
+_setup "renaming Weight to Neff"
+
+cat <<EOF > ./stat.tsv
+0	EFFECT_A1	N	Weight
+1	-0.0143	1161289	522234
+EOF
+
+cat <<EOF > ./expected-result1.tsv
+0	B	N	Neff
+1	-0.0143	1161289	522234
+EOF
+
+"${test_script}.sh" ./stat.tsv \
+  "EFFECT_A1" \
+  "missing" \
+  "missing" \
+  "missing" \
+  "missing" \
+  "missing" \
+  "missing" \
+  "N" \
+  "missing" \
+  "missing" \
+  "missing" \
+  "missing" \
+  "missing" \
+  "missing" \
+  "missing" \
+  "missing" \
+  "missing" \
+  "missing" \
+  "missing" \
+  "Weight" \
+  > ./observed-result1.txt
+
+_check_results ./observed-result1.txt ./expected-result1.tsv
+
+echo "- [OK] ${curr_case}"
+
+cd "${initial_dir}"
+

@@ -35,6 +35,8 @@ items:
       type: number
     N:
       type: number
+    Neff:
+      type: number
     CaseN:
       type: number
     ControlN:

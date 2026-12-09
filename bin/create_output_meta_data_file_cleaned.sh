@@ -23,6 +23,7 @@ colNeededInMetaOutfile4=(
   'cleansumstats_col_Z: Z'
   'cleansumstats_col_P: P'
   'cleansumstats_col_N: N'
+  'cleansumstats_col_Neff: Neff'
   'cleansumstats_col_CaseN: CaseN'
   'cleansumstats_col_ControlN: ControlN'
   'cleansumstats_col_EAF: EAF'

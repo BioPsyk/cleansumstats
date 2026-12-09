@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+- Per-variant effective sample size in the raw metafile, `col_Neff`. The column is copied to `Neff` in the cleaned sumstat. The case/control derivation is used only when `col_Neff` is absent.
+- End-to-end test `col_neff` that an original effective-sample-size column is kept, including on rows whose effect allele is flipped.
+
 ## [1.13.0] - 2025-09-03
 
 ### Added

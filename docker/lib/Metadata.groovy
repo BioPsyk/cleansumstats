@@ -65,6 +65,7 @@ class Metadata extends BaseMetadata {
   boolean stats_neglog10P = false
   boolean stats_log10P = false
   String col_N = null
+  String col_Neff = null
   String col_CaseN = null
   String col_ControlN = null
   String col_StudyN = null
@@ -180,6 +181,7 @@ class Metadata extends BaseMetadata {
       "ORL95": this.col_ORL95,
       "ORU95": this.col_ORU95,
       "N": this.col_N,
+      "Neff": this.col_Neff,
       "CaseN": this.col_CaseN,
       "ControlN": this.col_ControlN,
       "EAF": this.col_EAF,

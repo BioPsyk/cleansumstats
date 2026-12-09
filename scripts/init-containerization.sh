@@ -10,6 +10,11 @@ function format_mount_flags() {
   do
     echo "${flag} ${project_dir}/${mount}:/cleansumstats/${mount} "
   done
+
+  # Nextflow compiles Metadata.groovy from the image lib directory. The jars
+  # in that directory stay in the image. Overlay the repo copy so a new
+  # raw-metafile field is visible without rebuilding the container.
+  echo "${flag} ${project_dir}/docker/lib/Metadata.groovy:/cleansumstats/lib/Metadata.groovy "
 }
 
 cd "${project_dir}"

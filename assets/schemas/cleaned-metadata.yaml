@@ -213,6 +213,13 @@ properties:
       Column for the per variant number of individuals. Sometimes referred to as number non-missing.
     type: "string"
 
+  cleansumstats_col_Neff:
+    description: |
+      Column for the per-variant effective sample size. Taken from the raw
+      col_Neff mapping, or derived from per-variant case and control counts
+      when that mapping is absent.
+    type: "string"
+
   cleansumstats_col_CaseN:
     description: |
       Column for the number of used individuals as cases for this variant.
